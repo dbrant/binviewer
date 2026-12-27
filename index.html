@@ -1,93 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset=utf-8>
-    <meta name="theme-color" content="#557755" />
-    <meta name="author" content="Dmitry Brant" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Dmitry Brant">
+    <meta name="theme-color" content="#557755">
     <title>BinViewer</title>
-    <link rel="shortcut icon" href="favicon.ico" />
-    <link rel="stylesheet" href="main.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
-    <script src="datareader.js"></script>
-    <script src="binviewer.js"></script>
+    <link rel="shortcut icon" href="favicon.ico">
+    <!-- Applies the theme before anything is painted. -->
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "auto"); } catch (e) {}</script>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
 
-<div class="theme-toggle" id="themeToggle">
-    <button type="button" data-theme="light" title="Light">☀️</button>
-    <button type="button" data-theme="auto" title="Auto">🌗</button>
-    <button type="button" data-theme="dark" title="Dark">🌙</button>
-</div>
+<nav id="menuBar" class="menu-bar" aria-label="Main menu"></nav>
 
-<h1 class="centered">BinViewer</h1>
+<div id="fileTabs" class="file-tabs" role="tablist" aria-label="Open files" hidden></div>
 
-<div class="status centered" id="fileReaderStatus">
-    Loading...
-</div>
-
-<div class="settingscontainer">
-
-    <label for="selectBmpType">Bitmap type:</label>
-    <select name="selectBmpType" id="selectBmpType">
-        <option value="rgb_32">32-bit RGB_</option>
-        <option value="bgr_32">32-bit BGR_</option>
-        <option value="_rgb32">32-bit _RGB</option>
-        <option value="_bgr32">32-bit _BGR</option>
-        <option value="rgba32">32-bit RGBA</option>
-        <option value="abgr32">32-bit ABGR</option>
-        <option value="argb32">32-bit ARGB</option>
-        <option value="bgra32">32-bit BGRA</option>
-        <option value="rgb24">24-bit RGB</option>
-        <option value="bgr24">24-bit BGR</option>
-        <option value="565">16-bit 5-6-5</option>
-        <option value="555">16-bit 5-5-5</option>
-        <option value="grey8">8-bit greyscale</option>
-        <option value="ega4">4-bit EGA colors</option>
-        <option value="mono1">1-bit monochrome</option>
-        <option value="mono1inv">1-bit mono (invert)</option>
-    </select>
-
-    <label for="udBmpWidth">Width:</label> <input name="udBmpWidth" id="udBmpWidth" type="number" min="0" max="8192" step="1" value="320">
-
-    <label for="udBmpScale">Scale:</label> <input name="udBmpScale" id="udBmpScale" type="number" min="1" max="16" step="1" value="1">
-    <br />
-
-    <label for="udFileOffset">Offset:</label> <input name="udFileOffset" id="udFileOffset" type="number" min="0" step="1" value="0" style="margin-top: 8px;">
-
-
-</div>
-
-<div class="topcontainer" id="topContainer">
-
-    <div class="previewcontainer">
-        <div id="holder" style="height: 640px;">
-
-            <span id="drophint">Drag-and-drop a file here</span>
-
-            <canvas id="previewCanvas"></canvas>
-
-            <div id="scrollbar" class="custom-scrollbar">
-                <div id="scrollbarThumb" class="custom-scrollbar-thumb"></div>
-            </div>
-
-        </div>
-
-        <div style="text-align:right">
-            <input type="file" id="fileBrowseInput" name="fileBrowse" style="display: none" />
-            <span class="buttonLink browseButton"><a href="#" id="fileBrowseButton">Browse...</a></span>
-            <span class="buttonLink"><a href="#" id="savePngLink" target="_blank">Save as PNG</a></span>
-            <span class="buttonLink"><a href="#" id="saveJpgLink" target="_blank">Save as JPG</a></span>
-        </div>
+<main id="documents" class="documents">
+    <div id="welcome" class="welcome">
+        <h1>BinViewer</h1>
+        <p>Drop files of any kind into this window to see their bytes as a bitmap image.</p>
+        <button type="button" id="openButton" class="primary-button">Open file(s)…</button>
+        <p class="welcome-note">Files are processed entirely in your browser, without uploading anything to a server.</p>
     </div>
+</main>
 
-</div>
+<footer class="status-bar">
+    <span id="statusDescription"></span>
+    <span id="statusDetails" class="status-details"></span>
+</footer>
 
-<div class="footer centered">
-    All processing is done client-side; nothing is uploaded anywhere.<br />
-    Copyright &copy; 2022+ <a href="https://dmitrybrant.com">Dmitry Brant</a>. <a href="https://github.com/dbrant/binviewer">Source code</a> on GitHub.
-</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<input type="file" id="fileInput" multiple hidden>
+
+<dialog id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+    <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+    <div id="shortcutsList" class="shortcuts-list"></div>
+    <form method="dialog"><button class="primary-button">Close</button></form>
+</dialog>
+
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">BinViewer</h2>
+    <p>Shows the bytes of any file as a bitmap image, with a choice of pixel formats.</p>
+    <p>Files are processed entirely in your browser, without uploading anything to a server.</p>
+    <p>Copyright © 2022+ <a href="https://dmitrybrant.com" target="_blank" rel="noopener">Dmitry Brant</a>.
+        <a href="https://github.com/dbrant/binviewer" target="_blank" rel="noopener">Source code</a> on GitHub.</p>
+    <form method="dialog"><button class="primary-button">Close</button></form>
+</dialog>
+
+<script src="js/pixelFormats.js"></script>
+<script src="js/viewers/bitmapViewer.js"></script>
+<script src="js/viewers/hexViewer.js"></script>
+<script src="js/app/settings.js"></script>
+<script src="js/app/menubar.js"></script>
+<script src="js/app/document.js"></script>
+<script src="js/app/workspace.js"></script>
+<script src="js/app/main.js"></script>
 
 </body>
 </html>

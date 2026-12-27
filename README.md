@@ -1,7 +1,15 @@
-# binviewer.js
+# BinViewer
 
-Web-based visualizer for binary files.
-Drag-and-drop a file, and see it as a bitmap image, based on various different settings.
+Shows the bytes of any file as a bitmap image. It runs entirely in the browser.
+
+- Open any number of files at once, each in its own tab. Drag and drop them, paste them, or use the File menu.
+- The **Bitmap** view shows the file as pixels, with a choice of formats from 1 to 32 bits per pixel. Change the width, and the offset of the first pixel, until a picture appears.
+- The **Hex** view shows the bytes at the same position in the file.
+- The visible part of the bitmap can be copied, or exported as PNG or JPEG.
+- Files can be of any size. Only the parts that are needed are loaded into memory.
+- Everything is processed locally. Nothing is uploaded.
+
+There is nothing to build or install. Open `index.html` in a browser, or put the files on any web server.
 
 Source code at https://github.com/dbrant/binviewer
 
@@ -9,18 +17,8 @@ Live at https://dbrant.github.io/binviewer/
 
 ----
 
-Copyright &copy; 2022 Dmitry Brant
+Copyright &copy; 2022-2026 Dmitry Brant
 
 https://dmitrybrant.com
 
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+Licensed under the [MIT License](LICENSE).
