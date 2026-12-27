@@ -13,11 +13,11 @@ There is nothing to build or install. Open `index.html` in a browser, or put the
 
 Source code at https://github.com/dbrant/binviewer
 
-Live at https://dbrant.github.io/binviewer/
+Live at https://rivendell.dmitrybrant.com/binviewer/
 
 ----
 
-Copyright &copy; 2022-2026 Dmitry Brant
+Copyright &copy; 2022+ Dmitry Brant
 
 https://dmitrybrant.com
 
